@@ -105,8 +105,8 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .card h3{color:var(--dark)}
 .card p{color:var(--ink2);margin-top:2px;font-size:18px}
 .card b{position:absolute;top:20px;font-size:24px;font-weight:900;color:#fff;padding:5px 16px;border-radius:12px;opacity:0}
-.card .yes{right:18px;background:var(--teal);transform:rotate(8deg)}
-.card .no{left:18px;background:var(--ink);transform:rotate(-8deg)}
+.card .yes{left:18px;background:var(--teal);transform:rotate(-8deg)}
+.card .no{right:18px;background:var(--ink);transform:rotate(8deg)}
 .btns{display:flex;justify-content:center;gap:22px;margin-top:6px}
 .btns button{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:#fff;box-shadow:0 6px 16px -6px rgba(26,61,26,.5);transition:transform .15s}
 .btns button:active{transform:scale(.9)}
@@ -187,6 +187,9 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 footer{background:var(--teal);color:#fff;padding:36px var(--gut) calc(36px + env(safe-area-inset-bottom,0px))}
 footer .in{display:flex;flex-wrap:wrap;gap:14px 26px;align-items:center}
 footer a{text-underline-offset:4px;padding:4px 0}
+footer a:has(svg){display:inline-flex;align-items:center;gap:10px;font-weight:700;text-decoration:none}
+footer svg{width:34px;height:34px;border-radius:9px;box-shadow:0 0 0 2px #fff;flex:none}
+footer a+a svg{border-radius:50%}
 footer .why{margin-inline-start:auto}
 
 @media(max-width:1000px){nav{display:none}.hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:560px}.say{padding-block:30px 40px}.grow ol{grid-template-columns:repeat(5,minmax(0,1fr));gap:26px 10px}}
@@ -361,8 +364,8 @@ src="https://www.facebook.com/tr?id=4755075114725238&ev=PageView&noscript=1"
 </main>
 
 <footer><div class="in">
-  <a href="https://www.instagram.com/cedo.il/" target="_blank" rel="noopener">אינסטגרם</a>
-  <a href="https://www.facebook.com/cedo.il" target="_blank" rel="noopener">פייסבוק</a>
+  <a href="https://www.instagram.com/cedo.il/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><defs><radialGradient id="igGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#igGrad)"/><rect x="5" y="5" width="14" height="14" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.3" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg>אינסטגרם</a>
+  <a href="https://www.facebook.com/cedo.il" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path d="M13.4 24v-8.4h2.8l.45-3.3H13.4v-2.1c0-.95.27-1.6 1.63-1.6h1.74V5.65a23 23 0 0 0-2.54-.13c-2.5 0-4.22 1.53-4.22 4.35v2.43H7.2v3.3h2.8V24z" fill="#fff"/></svg>פייסבוק</a>
   <a href="mailto:cedo@outlook.co.il">צור קשר</a>
   <a href="https://cedo-chen-app.web.app/">מדיניות פרטיות</a>
   <a href="https://cedo-chen-app.web.app/terms.html">תנאי שימוש</a>
@@ -396,17 +399,24 @@ mark();auto();addEventListener('load',()=>load(1));
 
 // the swipe deck
 const ITEMS=[['pingpong','שולחן פינג פונג','מי מתחיל?'],['hammock','ערסל','אני פנוי בצהריים'],['plant','מונסטרה','תנו לי חלון ואני מסודרת'],['sewing','מכונת תפירה','המכנסיים ארוכים? עליי'],['mirror','מראה','איזה יופי אתם נראים'],['baby','סל בגדי תינוק','אנחנו נשארנו במידה אפס']];
-const st=$('stack'),cap=$('cap');let busy=false,top_=null,sx=0,dx=0;
+const st=$('stack'),cap=$('cap');let busy=false,top_=null,sx=0,ty0=0,dx=0,t0=0,dir='',fin=null,ft=0;
 st.innerHTML=ITEMS.map(([k,n,t])=>`<article class="card"><img ${'loading="lazy"'} src="home/i-${k}.webp" alt="${n}" draggable="false"><div><h3>${n}</h3><p>${t}</p></div><b class="yes">רוצה</b><b class="no">הלאה</b></article>`).join('');
 let cards=[...st.children];
 const lay=()=>cards.forEach((c,i)=>{c.style.zIndex=10-i;c.style.opacity=i>2?0:1;c.style.transform=`translateY(${Math.min(i,3)*13}px) scale(${1-Math.min(i,3)*.05})`;c.querySelectorAll('b').forEach(b=>b.style.opacity=0)});
-function fly(d){if(busy)return;busy=true;const c=cards[0];c.classList.remove('drag');c.querySelector(d>0?'.yes':'.no').style.opacity=1;c.style.transform=`translateX(${d*140}%) rotate(${d*18}deg)`;c.style.opacity=0;cap.textContent=d>0?"יופי, עכשיו קובעים בצ'אט":'הלאה, יש עוד';setTimeout(()=>{cards.push(cards.shift());c.style.transition='none';lay();void c.offsetWidth;c.style.transition='';busy=false},400)}
-let touched=0;const mine=()=>touched=Date.now();$('yes').onclick=()=>{mine();fly(1)};$('no').onclick=()=>{mine();fly(-1)};let deckOn=false,turn=0;
-setInterval(()=>{if(!RM&&deckOn&&!document.hidden&&!top_&&Date.now()-touched>8000)fly(++turn%3?1:-1)},2800);
-st.addEventListener('pointerdown',e=>{if(busy||!cards[0].contains(e.target))return;mine();top_=cards[0];sx=e.clientX;dx=0;top_.classList.add('drag');top_.setPointerCapture(e.pointerId)});
-st.addEventListener('pointermove',e=>{if(!top_)return;dx=e.clientX-sx;top_.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;const k=Math.min(Math.abs(dx)/90,1);top_.querySelector('.yes').style.opacity=dx>0?k:0;top_.querySelector('.no').style.opacity=dx<0?k:0});
-const end=()=>{if(!top_)return;top_.classList.remove('drag');top_=null;Math.abs(dx)>70?fly(dx>0?1:-1):lay()};
-st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);lay();
+function fly(d){if(busy)return;busy=true;const c=cards[0];c.classList.remove('drag');c.querySelector(d>0?'.yes':'.no').style.opacity=1;c.style.transform=`translateX(${d*140}%) rotate(${d*18}deg)`;c.style.opacity=0;cap.textContent=d>0?"יופי, עכשיו קובעים בצ'אט":'הלאה, יש עוד';fin=()=>{clearTimeout(ft);fin=null;cards.push(cards.shift());c.style.transition='none';lay();void c.offsetWidth;c.style.transition='';busy=false};ft=setTimeout(fin,400)}
+let touched=0;const mine=()=>touched=Date.now();$('yes').onclick=()=>{mine();fin&&fin();fly(1)};$('no').onclick=()=>{mine();fin&&fin();fly(-1)};let deckOn=false,turn=0;
+setInterval(()=>{if(!RM&&deckOn&&!document.hidden&&!top_&&!touched)fly(++turn%3?1:-1)},2800);
+// a card that is still flying never blocks the finger: it lands at once and the next one is picked up
+const grab=x=>{mine();fin&&fin();top_=cards[0];sx=x;dx=0;t0=performance.now();top_.classList.add('drag')};
+const drag=x=>{if(!top_)return;dx=x-sx;top_.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)`;const k=Math.min(Math.abs(dx)/90,1);top_.querySelector('.yes').style.opacity=dx>0?k:0;top_.querySelector('.no').style.opacity=dx<0?k:0};
+const end=()=>{if(!top_)return;top_.classList.remove('drag');top_=null;const a=Math.abs(dx),quick=a>14&&a/(performance.now()-t0)>.25;a>44||quick?fly(dx>0?1:-1):lay()};
+st.addEventListener('touchstart',e=>{if(e.touches.length>1)return;const p=e.touches[0];dir='';ty0=p.clientY;grab(p.clientX)},{passive:true});
+st.addEventListener('touchmove',e=>{const p=e.touches[0],x=Math.abs(p.clientX-sx),y=Math.abs(p.clientY-ty0);if(!dir&&Math.max(x,y)>5)dir=x>=y*.7?'x':'y';if(dir==='x'){if(e.cancelable)e.preventDefault();drag(p.clientX)}},{passive:false});
+st.addEventListener('touchend',end);st.addEventListener('touchcancel',end);
+st.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'||e.button)return;grab(e.clientX);st.setPointerCapture(e.pointerId)});
+st.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')drag(e.clientX)});
+for(const t of['pointerup','pointercancel'])st.addEventListener(t,e=>{if(e.pointerType!=='touch')end()});
+lay();
 
 // tap a photo, it answers
 document.querySelectorAll('.ph[data-t]').forEach(p=>{const t=p.dataset.t.split('|'),b=p.querySelector('.bub');let i=0;b.setAttribute('aria-live','polite');p.tabIndex=0;p.setAttribute('role','button');const say=()=>{b.textContent=t[i++%t.length];pop(b)};p.onclick=say;p.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();say()}}});

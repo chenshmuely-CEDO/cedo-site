@@ -306,11 +306,11 @@ html,body{margin:0;height:100%;background:#EDF2ED;font-family:Rubik,Arial,sans-s
 .fm-v::after{content:"";position:absolute;inset:0;background:#fff;opacity:0}
 .fmine.snap .fm-v::after{animation:fsnap .42s ease-out}
 @keyframes fsnap{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
-.fm-v>i{position:absolute;width:1.3em;height:1.3em;border:.17em solid #2A7461}
+.fm-v>i{position:absolute;z-index:1;width:1.3em;height:1.3em;border:.17em solid #fff;filter:drop-shadow(0 0 2px rgba(26,46,26,.6))}
 .fm-v .c1{top:.65em;left:.65em;border-right:0;border-bottom:0;border-top-left-radius:.45em}.fm-v .c2{top:.65em;right:.65em;border-left:0;border-bottom:0;border-top-right-radius:.45em}
 .fm-v .c3{bottom:.65em;left:.65em;border-right:0;border-top:0;border-bottom-left-radius:.45em}.fm-v .c4{bottom:.65em;right:.65em;border-left:0;border-top:0;border-bottom-right-radius:.45em}
-#fm-i{display:block;line-height:0}
-#fm-i svg{width:6.2em;height:6.2em;fill:none;stroke:#1A3D1A;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+#fm-i{position:absolute;inset:0}
+#fm-i img{display:block;width:100%;height:100%;object-fit:cover}
 .fmine.snap #fm-i,.fmine.snap>b,.fmine.snap>small{animation:fin .34s .12s cubic-bezier(.2,1.4,.4,1) both}
 @keyframes fin{from{opacity:0;transform:translateY(.5em) scale(.94)}}
 .fmine>b{font:900 1.3em/1.1 Rubik;letter-spacing:-.01em;margin-top:.5em}
@@ -474,8 +474,8 @@ src="https://www.facebook.com/tr?id=4755075114725238&ev=PageView&noscript=1"
    </button>
   </div>
   <div class="adtx">
-   <h1 class="fh"><span id="fline">את הספה סחבתם אתם.</span><span class="hl">את שלכם יסחב השכן.</span></h1>
-   <p class="fsub">מצלמים בצ'דו, ומי שרוצה בא לקחת.</p>
+   <h1 class="fh"><span id="fline">את הספה סחבתם אתם</span><span class="hl">את שלכם יסחב השכן</span></h1>
+   <p class="fsub">מצלמים בצ'דו, ומי שרוצה בא לקחת</p>
    <div class="stores" id="stores"><a data-s="ios" href="https://apps.apple.com/il/app/cedo/id6789488528" aria-label="להורדה ב-App Store"><img src="img/apple.svg" alt="App Store"></a><a data-s="android" href="https://play.google.com/store/apps/details?id=com.cedo.cedo&amp;referrer=utm_source%3Dcedo_game%26utm_medium%3Dad" aria-label="להורדה ב-Google Play"><img src="img/gplay.svg" alt="Google Play"></a></div>
    <button id="next" hidden></button>
    <div class="adrow"><button class="adagain" id="again">עוד סיבוב</button></div>
@@ -529,7 +529,7 @@ const RY0=[70,86,104.8,144,195.2,234,266.8,305.2,343.2,394,452.4,500.4,545.6,601
 // street-rain.jpg is 1140x1530, drawn 1.9 px per unit from x=-120, y=0
 const STREETS=[
  {name:'הרחוב בעיר',items:[0,1,2],order:[2,1,0],wish:0,lanes:LANES0,ry:RY0,start:15,gaps:{2:[145,215],3:[145,215],9:[104.6,255.4],14:[145,215],15:[145,215]},turn:[2,3,14,15],pick:3,roofs:[66,754],V:[38,760],label:50,npc:[236,135,-1.57],box:[156,64,48,36],wait:[180,100],wait2:[180,124],home:750,
-  end:'את הספה סחבתם אתם.',share:['הספה חצתה כביש','עציץ, כורסה וספה. כולם הגיעו.','הבאתי הביתה עציץ, כורסה וספה מהבניין ממול. תורך.'],imgs:['car-mattress','car-chairs','van','pickup','bus','scooter']},
+  end:'את הספה סחבתם אתם',share:['הספה חצתה כביש','עציץ, כורסה וספה. כולם הגיעו.','הבאתי הביתה עציץ, כורסה וספה מהבניין ממול. תורך.'],imgs:['car-mattress','car-chairs','van','pickup','bus','scooter']},
  {name:'גשם בעיר',say:'התחיל לרדת גשם. ברור, בדיוק עכשיו.',tip:'דורכים על שלולית? מחליקים עוד צעד קדימה.',items:[3,4,5],order:[3,5,4],wish:4,wet:true,speed:[.9,1.1,.9],extra:[.75,.75,1],start:12,gaps:{2:[151,209],3:[90,228],4:[91,228],9:[97,228],10:[97,228],11:[151,209],12:[151,209]},turn:[2,3,10,11,12],pick:2,roofs:[150,666],V:[106,706],label:134,npc:[200,160,3.14],box:[150,160,60,48],wait:[176,182],wait2:[174,196],home:676,size:1.14,
   ry:[160,186,214,247,279,326,377,429,478,523,557,591,628,655],
   lanes:[
@@ -540,7 +540,7 @@ const STREETS=[
    {row:8,dir:1,sp:56,kinds:['garbage','car','taxi'],gap:[0,160]},
    {row:10,dir:-1,sp:28,kinds:['ped'],gap:[30,190]}],
   puds:[[[7,180],[6,80],[6,280]],[[8,180],[6,120],[6,240]],[[8,120],[7,200],[6,140],[5,260]]],
-  end:'את המראה סחבתם אתם.',share:['המראה חצתה כביש','בגדי תינוקות, תיק ומראה. כולם הגיעו.','הבאתי הביתה בגדי תינוקות, תיק ומראה מהבניין ממול. בגשם. תורך.'],imgs:['garbage','taxi','umbrella']}];STREETS.length=1;
+  end:'את המראה סחבתם אתם',share:['המראה חצתה כביש','בגדי תינוקות, תיק ומראה. כולם הגיעו.','הבאתי הביתה בגדי תינוקות, תיק ומראה מהבניין ממול. בגשם. תורך.'],imgs:['garbage','taxi','umbrella']}];STREETS.length=1;
 let CI=0,CUR=STREETS[0],LANES=CUR.lanes,RY=CUR.ry,START_ROW=CUR.start,PUD=[],FX=[],slipSaid=false;
 const DIMS={garbage:[112,33],ped:[32,32],car:[64,28],taxi:[64,28],van:[80,30],truck:[82,30],bus:[128,32],scooter:[40,12],bike:[40,12]};
 const SPR={},SPRK={car:['car-mattress','car-chairs'],taxi:['taxi'],garbage:['garbage'],ped:['umb0','umb1','umb2','umb3'],van:['van'],truck:['pickup'],bus:['bus'],scooter:['scooter'],bike:['scooter']};
@@ -914,7 +914,7 @@ for(const b of document.querySelectorAll('#gbtns span'))b.addEventListener('clic
 {let x0=null,cur=null;const st=$('gstack');
  st.addEventListener('pointerdown',e=>{if(state!=='phone')return;cur=st.lastElementChild;if(!cur)return;cur.classList.remove('wig');x0=e.clientX;cur.style.transition='none';st.setPointerCapture?.(e.pointerId)});
  st.addEventListener('pointermove',e=>{if(x0==null||!cur)return;const d=e.clientX-x0;cur.style.transform=`translateX(${d}px) rotate(${d/18}deg)`;cur.querySelector('.stamp.y').style.opacity=d>20?Math.min(1,d/90):0;cur.querySelector('.stamp.n').style.opacity=d<-20?Math.min(1,-d/90):0});
- const end=e=>{if(x0==null||!cur)return;const d=e.clientX-x0;x0=null;cur.style.transition='';for(const s2 of cur.querySelectorAll('.stamp'))s2.style.opacity='';if(Math.abs(d)>45)gSwipe(d>0?1:-1);else cur.style.transform='';cur=null};
+ const end=e=>{if(x0==null||!cur)return;const d=e.clientX-x0;x0=null;cur.style.transition='';for(const s2 of cur.querySelectorAll('.stamp'))s2.style.opacity='';if(Math.abs(d)>24)gSwipe(d>0?1:-1);else cur.style.transform='';cur=null};
  st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end)}
 addEventListener('pointerdown',()=>{if(!audio)try{audio=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}},{capture:true});
 addEventListener('resize',()=>{if($('gov').classList.contains('on'))sizeG()});
@@ -922,12 +922,13 @@ addEventListener('resize',()=>{if($('gov').classList.contains('on'))sizeG()});
 // ================= ending: straight to the store =================
 // the fourth card: what stands at the player's own home, one photo after another
 const HOME=[
- ['ההליכון','שהפך למתלה כביסה','<path d="M2.5 17.6h14.8l1.2 2.6H2.5z"/><path d="M17.6 17.6L19.6 6.2M21.4 4.9l-4.4 1.6M19.1 9h-8.3"/><path d="M11.6 9v6.2h4.6V9M11.6 13.4h4.6"/>'],
- ['מכונת הלחם','מהחתונה. אפתה פעמיים.','<rect x="3.5" y="8" width="17" height="12" rx="2"/><path d="M4.5 8c0-2.4 2-3.8 4.2-3.8h6.6c2.2 0 4.2 1.4 4.2 3.8"/><path d="M9.5 6.2h5"/><circle cx="16.8" cy="12" r="1.3"/><path d="M15.5 16h2.6M6.5 16.5v-2.6c-.9-.5-.7-2.2 1-2.2h3c1.7 0 1.9 1.7 1 2.2v2.6z"/>'],
- ['הארגז','שסגור מאז המעבר','<path d="M3.5 8.5L12 4.5l8.5 4v8.8L12 21.3l-8.5-4z"/><path d="M3.5 8.5L12 12.4l8.5-3.9M12 12.4v8.9"/><path d="M7.6 6.6l8.5 3.9v3l1.7-.8v-3L9.4 5.8"/>'],
- ['השטיח','שמגולגל מאחורי הדלת','<path d="M8 5.4v13.4c0 1.1 1.8 2 4 2s4-.9 4-2V5.4"/><ellipse cx="12" cy="5.4" rx="4" ry="2"/><path d="M12 5.5c.9 0 .9-.9-.2-.9-1.7 0-1.8 1.7.4 1.7"/><path d="M8 9.4c0 1.1 1.8 2 4 2s4-.9 4-2M8 15.4c0 1.1 1.8 2 4 2s4-.9 4-2M9 13.2l1.5 1.1 1.5-1.1 1.5 1.1 1.5-1.1"/><path d="M16 7.5h1.8M16 11h1.8M16 14.500h1.8M16 18h1.8"/>']];
+ ['מכונת התפירה','המכנסיים עדיין ארוכים','sewing'],
+ ['שולחן הפינג פונג','מישהו זוכר מי ניצח?','pingpong'],
+ ['סל בגדי התינוק','התינוק כבר בצבא','baby'],
+ ['הערסל','מתי נחתם בו?','hammock']];
 let homeT=0;
-function homeShow(i,snap){const[t,s,p]=HOME[i%HOME.length],m=$('fmine');$('fm-i').innerHTML='<svg viewBox="0 0 24 24">'+p+'</svg>';$('fm-t').textContent=t;$('fm-s').textContent=s;
+for(const h of HOME)(h[3]=new Image).src='img/home-'+h[2]+'.webp';
+function homeShow(i,snap){const[t,s,,p]=HOME[i%HOME.length],m=$('fmine');p.alt='';$('fm-i').replaceChildren(p);$('fm-t').textContent=t;$('fm-s').textContent=s;
  if(snap){m.classList.remove('snap');void m.offsetWidth;m.classList.add('snap')}}
 function homeStart(){clearInterval(homeT);let i=0;homeShow(0);homeT=setInterval(()=>{if(state!=='final'){clearInterval(homeT);return}homeShow(++i,1)},2400)}
 $('fmine').onclick=()=>{const t=$('cta')||$('stores').querySelector('.me');if(t){t.click();return}$('stores').classList.remove('nud');void $('stores').offsetWidth;$('stores').classList.add('nud')};
