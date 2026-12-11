@@ -360,6 +360,17 @@ s.parentNode.insertBefore(t,s)}(window, document,'script',
 fbq('init', '4755075114725238');
 fbq('track', 'PageView');
 
+// silent game counters, seen only in Meta Events Manager. Once per visit each:
+// GameOpen = page opened, GameStart = first walk began, GameFinish = reached the ending.
+// ?test, ?end and ?dbg visits are not counted
+var counted = {};
+window.gameCount = function(name) {
+  if (counted[name] || /[?&](test|end|dbg)\b/.test(location.search)) return;
+  counted[name] = 1;
+  fbq('trackCustom', name);
+};
+gameCount('GameOpen');
+
 document.addEventListener('click', function(e) {
   var el = e.target.closest('a, button');
   if (!el) return;
@@ -874,7 +885,7 @@ function openChat(k,m){const it=IT[k],nm=it.who.split(' ')[0];mode=m;$('cav').te
  gl(()=>{dots.remove();add('them',it.rep);tone([988,1318],.06,'sine',.08)},2200+T);
  gl(()=>closeG(k),3700+T)}
 function closeG(k){const G=$('gov');G.classList.add('out');gl(()=>{G.className='';$('gchat').classList.remove('on');beginPlay(k)},520)}
-function beginPlay(k){buildBg();if(!P||!rd)homeHint=true;setup(k);const it=IT[k];$('lvl').innerHTML=`<b>${rd+1}/3</b> · ${it.title}`;$('scrN').textContent='0 אופס';$('clock').textContent='0:00';$('hint').classList.toggle('off',tapped);
+function beginPlay(k){window.gameCount?.('GameStart');buildBg();if(!P||!rd)homeHint=true;setup(k);const it=IT[k];$('lvl').innerHTML=`<b>${rd+1}/3</b> · ${it.title}`;$('scrN').textContent='0 אופס';$('clock').textContent='0:00';$('hint').classList.toggle('off',tapped);
  state='play';$('pad').classList.remove('off');t0=performance.now();paused=false}
 
 // ================= 3D profile + growth path after each delivery =================
@@ -932,7 +943,7 @@ function homeShow(i,snap){const[t,s,,p]=HOME[i%HOME.length],m=$('fmine');p.alt='
  if(snap){m.classList.remove('snap');void m.offsetWidth;m.classList.add('snap')}}
 function homeStart(){clearInterval(homeT);let i=0;homeShow(0);homeT=setInterval(()=>{if(state!=='final'){clearInterval(homeT);return}homeShow(++i,1)},2400)}
 $('fmine').onclick=()=>{const t=$('cta')||$('stores').querySelector('.me');if(t){t.click();return}$('stores').classList.remove('nud');void $('stores').offsetWidth;$('stores').classList.add('nud')};
-function finish(){if(state==='final')return;state='final';$('bub').classList.remove('on');
+function finish(){if(state==='final')return;state='final';window.gameCount?.('GameFinish');$('bub').classList.remove('on');
  const nx=STREETS[CI+1];if(nx){loadStreet(CI+1);keep({s:CI+1,ST})}else keep(null);$('next').style.display=nx?'':'none';if(nx)$('next').textContent='לרחוב הבא: '+nx.name;$('fline').textContent=CUR.end;$('frow').innerHTML=CUR.items.map(k=>`<div><i style="background-image:url(${feedImg(k)})"></i><b>${IT[k].title}</b><span>${{הוא:'הגיע',היא:'הגיעה',הם:'הגיעו'}[IT[k].he]}</span></div>`).join('');$('final').classList.toggle('nx',!!nx);homeStart();
  show('final');tone([523,659,784,1046],.1,'sine',.08);setTimeout(()=>burst(46,$('final')),250)}
 // the store of this phone comes first
