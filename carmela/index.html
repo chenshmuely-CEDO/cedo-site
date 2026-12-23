@@ -62,16 +62,31 @@ header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;displa
 .why h3{font-size:25px;font-weight:800;color:var(--leaf)}
 .join{background:var(--mint)}
 .join .in{max-width:620px}
-form{margin-top:26px;display:grid;gap:18px}
+form{position:relative;margin-top:26px;display:grid;gap:18px}
 label{display:grid;gap:6px;font-weight:700}
 label small{font-weight:400;font-size:16px;color:var(--ink2)}
 input{width:100%;min-height:54px;padding:0 16px;border:2px solid #7d977d;border-radius:14px;background:#fff;font-size:18px}
+fieldset{border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+legend{font-weight:700;margin-bottom:6px}
+.pick{position:relative;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}
+.pick span{display:grid;place-items:center;text-align:center;min-height:58px;padding:8px 10px;border:2px solid #7d977d;border-radius:14px;background:#fff;line-height:1.2}
+.pick input:checked+span{background:var(--dark);border-color:var(--dark);color:#fff}
+.pick input:focus-visible+span{outline:3px solid var(--pink);outline-offset:3px}
+.f{display:grid;gap:6px;font-weight:700}
+.step{display:flex;align-items:center;gap:16px}
+.step button{width:54px;height:54px;border:2px solid #7d977d;border-radius:14px;background:#fff;font-size:28px;line-height:1;cursor:pointer}
+.step button:disabled{opacity:.4;cursor:default}
+.step output{min-width:1.6em;text-align:center;font-size:24px;font-weight:800}
+#phone{text-align:right}
+form .hp{position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%);opacity:0;pointer-events:none}
+.err{background:#fff;border:2px solid var(--pink2);border-radius:14px;padding:12px 16px}
+form .btn:disabled{opacity:.7}
 form .btn{background:var(--teal);color:#fff;justify-self:start;margin-top:4px}
 .note{font-size:16px;color:var(--ink2)}
 .done{margin-top:26px;background:#fff;border-radius:22px;padding:24px}
 .done h3{font-size:24px;font-weight:800;color:var(--dark)}
 .done p{margin:6px 0 14px}
-.done pre{font:inherit;white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:16px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .acts>*{min-height:48px;display:inline-flex;align-items:center;padding:0 22px;border:0;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
 .pass .acts{margin-top:20px}
@@ -134,19 +149,26 @@ footer a{text-underline-offset:4px;padding:6px 0}
 </div></section>
 
 <section class="sec join" id="join" data-open><div class="in">
-  <h2>באים? תגידו לנו</h2>
+  <h2>נרשמים כאן</h2>
   <form id="form">
+    <fieldset>
+      <legend>איך תשתתפו?</legend>
+      <label class="pick"><input type="radio" name="how" value="מגיעים לאירוע" checked><span>מגיעים לאירוע</span></label>
+      <label class="pick"><input type="radio" name="how" value="מוסרים בנקודת המסירה"><span>רק מוסרים חפצים</span></label>
+    </fieldset>
     <label for="name">שם<input id="name" name="name" autocomplete="name" required maxlength="80"></label>
-    <label for="count">כמה תהיו<input id="count" name="count" type="number" inputmode="numeric" min="1" max="30" value="1" required></label>
-    <label for="item"><span>מה תביאו <small>לא חובה</small></span><input id="item" name="item" maxlength="200"></label>
-    <button class="btn">להרשמה</button>
-    <p class="note">ייפתח אצלכם מייל מוכן לצ'דו, ונשאר רק לשלוח אותו</p>
+    <label for="phone">טלפון<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" required maxlength="20" pattern="[0-9+\-\s]{9,20}" title="מספר טלפון, לפחות 9 ספרות"></label>
+    <div class="f" id="people"><span id="cl">כמה תהיו</span><div class="step" role="group" aria-labelledby="cl"><button type="button" id="less" aria-label="פחות">−</button><output id="count" aria-live="polite">1</output><button type="button" id="moreP" aria-label="יותר">+</button></div></div>
+    <label for="item"><span>מה תביאו <small>לא חובה</small></span><input id="item" name="item" maxlength="200" placeholder="למשל ספרים, מנורה, בגדי ילדים"></label>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button class="btn" id="send">להרשמה</button>
+    <p class="err" id="err" role="alert" hidden>ההרשמה לא נשלחה. נסו שוב, או כתבו לנו אל <a href="mailto:cedo@outlook.co.il"><bdi>cedo@outlook.co.il</bdi></a></p>
+    <p class="note">הפרטים מגיעים רק למארגנות, ורק בשביל האירוע</p>
   </form>
   <div class="done" id="done" tabindex="-1" hidden>
-    <h3>נשאר לשלוח את המייל</h3>
-    <p>ההרשמה נקלטת רק אחרי השליחה. לא נפתח מייל? העתיקו את הטקסט ושלחו אל <a href="mailto:cedo@outlook.co.il"><bdi>cedo@outlook.co.il</bdi></a></p>
-    <pre id="text"></pre>
-    <div class="acts"><a id="again" href="#">לפתוח שוב את המייל</a><button id="copy" type="button">להעתיק את הטקסט</button></div>
+    <h3 id="doneT"></h3>
+    <p id="doneP"></p>
+    <div class="acts"><a id="cal" href="cedo-carmela.ics">להוסיף ליומן</a><button id="another" type="button">לרשום עוד מישהו</button></div>
   </div>
 </div></section>
 
@@ -167,16 +189,27 @@ if(Date.now()>=Date.parse('2027-02-13T00:00:00+02:00')){document.querySelectorAl
 const flash=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=o,1700)};
 const copy=(b,t)=>navigator.clipboard.writeText(t).then(()=>flash(b,'הועתק')).catch(()=>flash(b,'לא הצלחנו להעתיק'));
 
-// where registrations go: an email the visitor sends from their own mail app
-$('form').onsubmit=e=>{
+// registrations go to the organisers' Google Sheet, through the Apps Script web app at this address
+const SHEET='';
+let n=1;const people=d=>{n=Math.min(30,Math.max(1,n+d));$('count').textContent=n;$('less').disabled=n===1};people(0);
+$('less').onclick=()=>people(-1);$('moreP').onclick=()=>people(1);
+const how=()=>document.querySelector('[name=how]:checked').value,coming=()=>how()==='מגיעים לאירוע';
+document.querySelectorAll('[name=how]').forEach(r=>r.onchange=()=>$('people').hidden=!coming());
+$('form').onsubmit=async e=>{
   e.preventDefault();
-  const v=id=>$(id).value.trim(),lines=['שם: '+v('name'),'כמה נהיה: '+v('count')];
-  if(v('item'))lines.push('נביא: '+v('item'));
-  const url='mailto:cedo@outlook.co.il?subject='+encodeURIComponent("הרשמה לצ'דו בכרמלה 12.2")+'&body='+encodeURIComponent(lines.join('\r\n'));
-  $('text').textContent=lines.join('\n');$('again').href=url;
-  $('done').hidden=false;$('done').focus();location.href=url;
+  const f=e.target,b=$('send');if(b.disabled)return;
+  const body=new URLSearchParams({name:f.name.value.trim(),phone:f.phone.value.trim(),how:how(),count:coming()?n:'',item:f.item.value.trim(),website:f.website.value});
+  b.disabled=true;b.textContent='שולחים…';$('err').hidden=true;
+  try{
+    const r=await fetch(SHEET,{method:'POST',body,signal:AbortSignal.timeout(20000)});
+    if(!SHEET||!(await r.json()).ok)throw 0;
+    $('doneT').textContent='נרשמתם, תודה '+body.get('name');
+    $('doneP').textContent=coming()?'נתראה בכרמלה ביום שישי, 12.2, בשעה 9:00':'ניצור איתכם קשר כדי לתאם את המסירה';
+    $('cal').hidden=!coming();f.hidden=true;$('done').hidden=false;$('done').focus();
+  }catch{$('err').hidden=false}
+  b.disabled=false;b.textContent='להרשמה';
 };
-$('copy').onclick=e=>copy(e.currentTarget,"הרשמה לצ'דו בכרמלה 12.2\n"+$('text').textContent);
+$('another').onclick=()=>{$('form').reset();n=1;people(0);$('people').hidden=false;$('form').hidden=false;$('done').hidden=true;$('name').focus()};
 $('share').onclick=e=>{const b=e.currentTarget,url='https://cedo.co.il/carmela/';navigator.share?navigator.share({title:"צ'דו בכרמלה",text:'לכל חפץ יש עוד סיפור. בוקר של קיימות ויד שנייה, יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל',url}).catch(()=>{}):copy(b,url)};
 }
 </script>
