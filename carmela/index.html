@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>צ'דו בכרמלה, 12.2</title>
+<meta name="description" content="מביאים חפץ, לוקחים חפץ. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="צ'דו">
+<meta property="og:locale" content="he_IL">
+<meta property="og:url" content="https://cedo.co.il/carmela/">
+<meta property="og:title" content="צ'דו בכרמלה: מביאים חפץ, לוקחים חפץ">
+<meta property="og:description" content="יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
+<meta property="og:image" content="https://cedo.co.il/carmela/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2A7461">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>
+@font-face{font-family:Rubik;src:url(../game/font/rubik-hebrew.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
+@font-face{font-family:Rubik;src:url(../game/font/rubik-latin.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F}
+@font-face{font-family:Cormorant;src:url(../game/font/cormorant-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+:root{color-scheme:light;--bg:#EDF2ED;--mint:#DDE8DD;--ink:#1A2E1A;--ink2:#3D5A3D;--dark:#1A3D1A;--teal:#2A7461;--pink:#E9557B;--pink2:#b93a5e;--line:#c9d8c9;--gut:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 Rubik,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+img{display:block;max-width:100%}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+h1,h2{font-weight:900;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,52px);color:var(--dark)}
+.in{max-width:1240px;margin:0 auto}
+.sec{padding:clamp(52px,7vw,100px) var(--gut)}
+header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);height:60px}
+.logo{font:500 34px/1 Cormorant,serif;letter-spacing:.02em;text-decoration:none;direction:ltr}
+.get{background:#fff;color:var(--dark);font-weight:700;text-decoration:none;padding:9px 18px;border-radius:999px}
+.hero{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(calc(100svh - 60px),760px)}
+.say{align-self:center;padding:44px var(--gut)}
+.say h1{font-size:clamp(40px,5vw,80px)}
+.when{font-size:clamp(20px,1.9vw,26px);font-weight:700;line-height:1.4;margin:22px 0 28px}
+.when span{display:block;font-weight:400}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border:0;border-radius:18px;background:#fff;color:var(--dark);font-weight:800;font-size:21px;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--dark);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--dark)}
+.pic{position:relative;min-height:330px}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.bub{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:max-content;max-width:88%;text-align:center;background:#fff;color:var(--ink);font-weight:700;font-size:clamp(19px,2vw,26px);line-height:1.25;border-radius:22px;padding:12px 20px;filter:drop-shadow(0 6px 14px rgba(20,50,30,.28))}
+.bub::before{content:"";position:absolute;top:-11px;right:calc(50% - 12px);border:12px solid transparent;border-top:0;border-bottom-color:#fff}
+.how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.how img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:26px}
+.how ul{list-style:none;margin-top:24px;border-top:2px solid var(--line)}
+.how li{padding:16px 0;border-bottom:2px solid var(--line);font-size:20px}
+.how b{font-weight:800}
+.join{background:var(--mint)}
+.join .in{max-width:620px}
+form{margin-top:26px;display:grid;gap:18px}
+label{display:grid;gap:6px;font-weight:700}
+label small{font-weight:400;font-size:16px;color:var(--ink2)}
+input{width:100%;min-height:54px;padding:0 16px;border:2px solid #7d977d;border-radius:14px;background:#fff;font-size:18px}
+form .btn{background:var(--teal);color:#fff;justify-self:start;margin-top:4px}
+.note{font-size:16px;color:var(--ink2)}
+.done{margin-top:26px;background:#fff;border-radius:22px;padding:24px}
+.done h3{font-size:24px;font-weight:800;color:var(--dark)}
+.done p{margin:6px 0 14px}
+.done pre{font:inherit;white-space:pre-wrap;background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts>*{min-height:48px;display:inline-flex;align-items:center;padding:0 22px;border:0;border-radius:999px;background:var(--teal);color:#fff;font-weight:700;text-decoration:none;cursor:pointer}
+.pass .acts{margin-top:20px}
+.pass .acts>*{background:#fff;color:var(--dark)}
+footer{background:var(--teal);color:#fff;padding:32px var(--gut) calc(32px + env(safe-area-inset-bottom,0px))}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 26px}
+footer a{text-underline-offset:4px;padding:6px 0}
+@media(max-width:700px){
+ header{height:56px}
+ .hero{display:flex;flex-direction:column-reverse;min-height:0}
+ .pic{height:min(46svh,400px)}
+ .pic .bub{bottom:-20px}
+ .say{padding-block:44px 36px}
+ .say h1{font-size:min(12vw,56px)}
+ .how{grid-template-columns:minmax(0,1fr)}
+ .btn{width:100%}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header>
+  <a class="logo" href="/" aria-label="Cedo, לאתר של צ'דו">Cedo</a>
+  <a class="get" href="#join" data-open>להרשמה</a>
+</header>
+
+<main>
+<section class="hero">
+  <div class="say">
+    <h1>מביאים חפץ, לוקחים חפץ</h1>
+    <p class="when">יום שישי, <bdi>12.2</bdi>, בשעה <bdi>9:00</bdi><span>כרמלה, עין כרמל. הכניסה חינם</span></p>
+    <a class="btn" href="#join" data-open>להרשמה</a>
+    <p data-over hidden>האירוע כבר היה. חפצים ממשיכים לעבור בין שכנים <a href="/">באפליקציה</a></p>
+  </div>
+  <div class="pic"><img src="../home/y-guitar.webp" alt="גיטרה ומזוודה תלויות על חבל כביסה בין בניינים"><p class="bub">ארזנו. נוסעים לכרמלה</p></div>
+</section>
+
+<section class="sec"><div class="in how">
+  <div>
+    <h2>איך זה עובד</h2>
+    <ul>
+      <li><b>מביאים</b> חפץ במצב טוב שכבר לא צריך בבית</li>
+      <li><b>לוקחים</b> משהו שמישהו אחר הביא</li>
+      <li><b>לא משלמים</b> על שום דבר, גם לא על הכניסה</li>
+    </ul>
+  </div>
+  <img loading="lazy" src="../home/p-basket.webp" alt="סל קש ובו דובי, מנורה וספרים">
+</div></section>
+
+<section class="sec join" id="join" data-open><div class="in">
+  <h2>באים? תגידו לנו</h2>
+  <form id="form">
+    <label for="name">שם<input id="name" name="name" autocomplete="name" required maxlength="80"></label>
+    <label for="count">כמה תהיו<input id="count" name="count" type="number" inputmode="numeric" min="1" max="30" value="1" required></label>
+    <label for="item"><span>מה תביאו <small>לא חובה</small></span><input id="item" name="item" maxlength="200"></label>
+    <button class="btn">להרשמה</button>
+    <p class="note">ייפתח אצלכם מייל מוכן לצ'דו, ונשאר רק לשלוח אותו</p>
+  </form>
+  <div class="done" id="done" tabindex="-1" hidden>
+    <h3>נשאר לשלוח את המייל</h3>
+    <p>ההרשמה נקלטת רק אחרי השליחה. לא נפתח מייל? העתיקו את הטקסט ושלחו אל <a href="mailto:cedo@outlook.co.il"><bdi>cedo@outlook.co.il</bdi></a></p>
+    <pre id="text"></pre>
+    <div class="acts"><a id="again" href="#">לפתוח שוב את המייל</a><button id="copy" type="button">להעתיק את הטקסט</button></div>
+  </div>
+</div></section>
+
+<section class="sec pass" data-open><div class="in">
+  <h2>להזמין עוד מישהו</h2>
+  <div class="acts"><button id="share" type="button">לשלוח לחברים</button><a href="cedo-carmela.ics">להוסיף ליומן</a></div>
+</div></section>
+</main>
+
+<footer><div class="in"><a href="/">לאתר של צ'דו</a><a href="mailto:cedo@outlook.co.il">צור קשר</a><a href="/privacy.html">מדיניות פרטיות</a></div></footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// from the day after the event the page stops taking registrations
+if(Date.now()>=Date.parse('2027-02-13T00:00:00+02:00')){document.querySelectorAll('[data-open]').forEach(e=>e.hidden=true);document.querySelector('[data-over]').hidden=false}
+
+const flash=(b,t)=>{const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=t;setTimeout(()=>b.textContent=o,1700)};
+const copy=(b,t)=>navigator.clipboard.writeText(t).then(()=>flash(b,'הועתק')).catch(()=>flash(b,'לא הצלחנו להעתיק'));
+
+// where registrations go: an email the visitor sends from their own mail app
+$('form').onsubmit=e=>{
+  e.preventDefault();
+  const v=id=>$(id).value.trim(),lines=['שם: '+v('name'),'כמה נהיה: '+v('count')];
+  if(v('item'))lines.push('נביא: '+v('item'));
+  const url='mailto:cedo@outlook.co.il?subject='+encodeURIComponent("הרשמה לצ'דו בכרמלה 12.2")+'&body='+encodeURIComponent(lines.join('\r\n'));
+  $('text').textContent=lines.join('\n');$('again').href=url;
+  $('done').hidden=false;$('done').focus();location.href=url;
+};
+$('copy').onclick=e=>copy(e.currentTarget,"הרשמה לצ'דו בכרמלה 12.2\n"+$('text').textContent);
+$('share').onclick=e=>{const b=e.currentTarget,url='https://cedo.co.il/carmela/';navigator.share?navigator.share({title:"צ'דו בכרמלה",text:'מביאים חפץ, לוקחים חפץ. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל',url}).catch(()=>{}):copy(b,url)};
+}
+</script>
+</body>
+</html>
