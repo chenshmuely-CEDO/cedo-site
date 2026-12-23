@@ -52,7 +52,20 @@ nav a{text-decoration:none;font-weight:500}
 nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .get{margin-inline-start:auto;background:#fff;color:var(--dark);font-weight:700;text-decoration:none;padding:9px 18px;border-radius:999px}
 
-.hero{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(calc(100svh - 60px),780px)}
+.news{display:flex;align-items:center;height:46px;background:#C4E8A6;color:var(--dark);font-size:17px}
+.news[hidden]{display:none}
+.news>b{flex:none;align-self:stretch;display:grid;place-items:center;padding:0 var(--gut) 0 18px;background:var(--dark);color:#fff;font-weight:800}
+.belt{flex:1;min-width:0;overflow:hidden;display:flex}
+.belt ul{flex:none;display:flex;list-style:none;margin:0;padding:0;animation:newsrun var(--t,30s) linear infinite}
+.belt li{flex:none;white-space:nowrap}
+.belt a{display:flex;align-items:center;height:46px;padding:0 26px;color:inherit;font-weight:600;text-decoration:none}
+.belt a:hover{text-decoration:underline}
+.belt a:focus-visible{outline:3px solid var(--dark);outline-offset:-4px}
+.news.held ul,.belt:hover ul,.belt:focus-within ul{animation-play-state:paused}
+.news button{flex:none;width:46px;height:46px;margin-inline-end:calc(var(--gut) - 12px);border:0;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.news svg{width:22px;fill:currentColor}.news .pl,.news.held .pa{display:none}.news.held .pl{display:block}
+@keyframes newsrun{to{transform:translateX(100%)}}
+.hero{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(calc(100svh - 106px),780px)}
 .say{align-self:center;padding:40px var(--gut) 60px}
 .say h1{font-size:clamp(34px,4.7vw,78px)}
 .say p{font-size:clamp(18px,1.7vw,22px);margin:18px 0 28px;max-width:22em}
@@ -81,9 +94,10 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .pins i{width:9px;height:26px;border-radius:3px 3px 5px 5px;background:#fff;opacity:.75;box-shadow:0 1px 4px rgba(0,0,0,.35);transition:.25s}
 .pins button[aria-current=true] i{background:var(--pink);opacity:1;height:34px}
 
-.door{padding:clamp(28px,4vw,52px) var(--gut) 0}
-.door a{display:flex;align-items:center;gap:clamp(18px,3vw,40px);background:var(--dark);color:#fff;border-radius:26px;overflow:hidden;text-decoration:none;padding-inline-end:clamp(20px,3vw,44px)}
-.door img{width:min(34%,340px);height:210px;object-fit:cover;object-position:50% 45%;align-self:stretch;flex:none}
+.door{background:var(--dark);color:#fff}
+.door em{display:block;font-style:normal;font-weight:800;font-size:clamp(22px,2.2vw,28px);color:#C4E8A6;margin-bottom:4px}
+.door a{max-width:none;margin:0;display:flex;align-items:center;gap:clamp(24px,4vw,56px);color:#fff;text-decoration:none;padding-inline-end:var(--gut)}
+.door img{width:min(42%,620px);height:clamp(230px,34svh,320px);object-fit:cover;object-position:50% 45%;flex:none}
 .door span{font-size:20px;font-weight:500;padding:22px 0}
 .door strong{display:block;font-size:clamp(30px,3.6vw,46px);font-weight:900;line-height:1.1;margin-bottom:8px}
 .door b{margin-inline-start:auto;flex:none;background:#C4E8A6;color:var(--dark);font-weight:800;font-size:20px;padding:13px 30px;border-radius:18px}
@@ -228,7 +242,7 @@ footer .why{margin-inline-start:auto}
  .grp video{height:auto;aspect-ratio:4/5}
  .try .in{grid-template-columns:minmax(0,1fr);gap:30px}
  .try .in{gap:14px}.try .in>div:first-child{display:contents}.deck{margin:16px 0 8px}.facts{order:3;margin-top:0}
- .door a{flex-direction:column;align-items:stretch;gap:0;padding:0 0 22px}.door img{width:100%;height:190px}.door span{padding:18px 20px}.door b{margin:0 20px;text-align:center}
+ .door a{flex-direction:column;align-items:stretch;gap:0;padding:0 0 20px}.door img{width:100%;height:clamp(150px,24svh,210px)}.door span{padding:14px var(--gut) 16px;font-size:18px}.door b{margin:0 var(--gut);text-align:center}
  .tiles{grid-template-columns:minmax(0,1fr);gap:34px}
  .tiles .ph img{aspect-ratio:4/3}
  .grow ol{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -239,7 +253,7 @@ footer .why{margin-inline-start:auto}
  .go{display:block;text-align:center}
  footer .why{margin:0;width:100%}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){.belt{overflow-x:auto}.belt ul[aria-hidden],#hold{display:none}*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -283,6 +297,22 @@ src="https://www.facebook.com/tr?id=4755075114725238&ev=PageView&noscript=1"
 </header>
 
 <main id="top">
+<!-- news bar: one <li> per update, newest first. data-until = the first day it no longer shows. With no updates left the bar disappears -->
+<section class="news" id="news" aria-label="עדכונים">
+  <b>חדש</b>
+  <div class="belt"><ul>
+    <li data-until="2027-02-13"><a href="/carmela/">צ'דו בכרמלה: יום שישי, 12.2, בשעה 9:00, עין כרמל</a></li>
+    <li data-until="2027-02-13"><a href="/carmela/#join">ההרשמה לאירוע פתוחה, והכניסה חינם</a></li>
+    <li data-until="2027-02-13"><a href="/carmela/#join">לא יכולים להגיע? אפשר להשתתף ולמסור חפצים בנקודת המסירה</a></li>
+  </ul></div>
+  <button type="button" id="hold" aria-label="לעצור את העדכונים"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pa" d="M7 5h4v14H7zM13 5h4v14h-4z"/><path class="pl" d="M8 5l11 7-11 7z"/></svg></button>
+</section>
+<section class="door" data-event><a class="in" href="/carmela/">
+  <img src="carmela/line.webp" alt="תבנית אפייה, חולצה, נעליים, אופניים, קומקום ושמלה תלויים על חבל כביסה בין בניינים">
+  <span><strong>צ'דו בכרמלה</strong><em>יום שישי, <bdi>12.2</bdi>, בשעה <bdi>9:00</bdi></em>לכל חפץ יש עוד סיפור. עין כרמל, הכניסה חינם</span>
+  <b>להרשמה</b>
+</a></section>
+
 <section class="hero">
   <div class="say">
     <h1>מה שמיותר אצלך<br>חסר לשכן</h1>
@@ -300,12 +330,6 @@ src="https://www.facebook.com/tr?id=4755075114725238&ev=PageView&noscript=1"
     <div class="pins" id="pins"></div>
   </div>
 </section>
-
-<section class="door" data-event><a class="in" href="/carmela/">
-  <img loading="lazy" src="carmela/line.webp" alt="תבנית אפייה, חולצה, נעליים, אופניים, קומקום ושמלה תלויים על חבל כביסה בין בניינים">
-  <span><strong>צ'דו בכרמלה</strong>לכל חפץ יש עוד סיפור<br>יום שישי, <bdi>12.2</bdi>, בשעה <bdi>9:00</bdi>, עין כרמל</span>
-  <b>להרשמה</b>
-</a></section>
 
 <section class="sec" id="how"><div class="in">
   <h2>הספה תסביר איך זה עובד</h2>
@@ -407,6 +431,16 @@ const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: 
 
 // the event leaves the page the day after it happens
 if(Date.now()>=Date.parse('2027-02-13T00:00:00+02:00'))document.querySelectorAll('[data-event]').forEach(e=>e.remove());
+
+// the news bar: drop what is out of date, then repeat the list so the belt never shows a gap
+{const n=$('news'),belt=n.querySelector('.belt'),ul=belt.querySelector('ul');
+ul.querySelectorAll('[data-until]').forEach(l=>{if(Date.now()>=Date.parse(l.dataset.until+'T00:00:00+02:00'))l.remove()});
+if(!ul.children.length)n.hidden=true;
+else{const lay=()=>{belt.querySelectorAll('[aria-hidden]').forEach(c=>c.remove());ul.style.animation='none';const w=ul.offsetWidth;ul.style.setProperty('--t',w/45+'s');
+for(let i=Math.ceil(belt.offsetWidth/w);i>0;i--){const c=ul.cloneNode(true);c.setAttribute('aria-hidden','true');c.querySelectorAll('a').forEach(a=>a.tabIndex=-1);belt.append(c)}
+belt.offsetWidth;belt.querySelectorAll('ul').forEach(u=>u.style.animation='')};
+lay();document.fonts.ready.then(lay);let W=innerWidth;addEventListener('resize',()=>{if(innerWidth!==W){W=innerWidth;lay()}});
+$('hold').onclick=e=>{const h=n.classList.toggle('held');e.currentTarget.setAttribute('aria-label',h?'להפעיל את העדכונים':'לעצור את העדכונים')}}}
 
 // the visitor's own store first
 const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua),droid=/Android/.test(ua);
