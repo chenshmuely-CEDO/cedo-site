@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>צ'דו בכרמלה, 12.2</title>
-<meta name="description" content="בוקר של קיימות ויד שנייה. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
+<meta name="description" content="כרמלה וצ'דו מזמינות אתכם: לכל חפץ יש עוד סיפור. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="צ'דו">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://cedo.co.il/carmela/">
-<meta property="og:title" content="צ'דו בכרמלה: לכל חפץ יש עוד סיפור">
-<meta property="og:description" content="בוקר של קיימות ויד שנייה. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
-<meta property="og:image" content="https://cedo.co.il/carmela/og.jpg">
+<meta property="og:title" content="בוקר של קיימות, סביבה וקהילה">
+<meta property="og:description" content="כרמלה וצ'דו מזמינות אתכם: לכל חפץ יש עוד סיפור. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל">
+<meta property="og:image" content="https://cedo.co.il/carmela/og.jpg?v=2">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,8 +41,12 @@ header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;displa
 .hero{background:var(--dark);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(calc(100svh - 60px),760px)}
 .say{align-self:center;padding:44px var(--gut)}
 .say h1{font-size:clamp(40px,5vw,80px)}
-.kick{color:var(--leaf);font-size:clamp(19px,1.7vw,24px);font-weight:700;margin-bottom:12px}
-.lead{font-size:clamp(19px,1.7vw,23px);margin-top:18px;max-width:24em}
+.say h1{color:var(--leaf)}
+.say h1 small{display:block;color:#fff;font-size:clamp(19px,1.8vw,26px);font-weight:700;letter-spacing:0;line-height:1.3;margin-bottom:10px}
+.slogan{font-size:clamp(25px,2.5vw,36px);font-weight:800;line-height:1.15;margin-top:16px}
+.hosts{display:flex;align-items:center;gap:22px;margin-top:34px}
+.hosts img{width:78px;height:auto}.hosts i{width:1px;height:64px;background:#ffffff66}.hosts b{font:500 46px/1 Cormorant,serif}
+.lead{font-size:clamp(19px,1.7vw,23px);margin-top:12px;max-width:26em}
 .when{font-size:clamp(20px,1.9vw,26px);font-weight:700;line-height:1.4;margin:22px 0 28px}
 .when span{display:block;font-weight:400}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border:0;border-radius:18px;background:var(--leaf);color:var(--dark);font-weight:800;font-size:21px;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #0c220c;transition:transform .1s,box-shadow .1s}
@@ -116,12 +120,13 @@ footer a{text-underline-offset:4px;padding:6px 0}
 <main>
 <section class="hero">
   <div class="say">
-    <p class="kick">בוקר של קיימות ויד שנייה</p>
-    <h1>לכל חפץ יש עוד סיפור</h1>
-    <p class="lead">מביאים חפץ שסיים את תפקידו אצלכם, ומישהו אחר ימשיך איתו. כך שומרים יחד על הסביבה</p>
-    <p class="when">יום שישי, <bdi>12.2</bdi>, בשעה <bdi>9:00</bdi><span>כרמלה, עין כרמל. הכניסה חינם</span></p>
+    <h1><small>כרמלה וצ'דו מזמינות אתכם לבוקר של</small>קיימות, סביבה וקהילה</h1>
+    <p class="slogan">לכל חפץ יש עוד סיפור</p>
+    <p class="lead">מביאים חפץ שסיים את תפקידו אצלכם, ומישהו אחר ימשיך איתו. ואולי גם אתם תמצאו משהו שמחכה בדיוק לכם</p>
+    <p class="when">יום שישי, <bdi>12.2</bdi>, בשעה <bdi>9:00</bdi><span>כרמלה, עין כרמל<br>הכניסה חינם, ופתוחה גם למי שמגיע רק לקחת</span></p>
     <a class="btn" href="#join" data-open>להרשמה</a>
     <p data-over hidden>האירוע כבר היה. חפצים ממשיכים לעבור בין שכנים <a href="/">באפליקציה</a></p>
+    <div class="hosts"><img src="logo.webp" width="272" height="401" alt="כרמלה, נשים, יזמות, קהילה"><i></i><b>Cedo</b></div>
   </div>
   <div class="pic"><img src="line.webp" alt="תבנית אפייה, חולצה, נעליים, אופניים, קומקום ושמלה תלויים על חבל כביסה בין בניינים"></div>
 </section>
@@ -210,7 +215,7 @@ $('form').onsubmit=async e=>{
   b.disabled=false;b.textContent='להרשמה';
 };
 $('another').onclick=()=>{$('form').reset();n=1;people(0);$('people').hidden=false;$('form').hidden=false;$('done').hidden=true;$('name').focus()};
-$('share').onclick=e=>{const b=e.currentTarget,url='https://cedo.co.il/carmela/';navigator.share?navigator.share({title:"צ'דו בכרמלה",text:'לכל חפץ יש עוד סיפור. בוקר של קיימות ויד שנייה, יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל',url}).catch(()=>{}):copy(b,url)};
+$('share').onclick=e=>{const b=e.currentTarget,url='https://cedo.co.il/carmela/';navigator.share?navigator.share({title:"צ'דו בכרמלה",text:'כרמלה וצ\'דו מזמינות אתכם לבוקר של קיימות, סביבה וקהילה. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל',url}).catch(()=>{}):copy(b,url)};
 }
 </script>
 </body>
