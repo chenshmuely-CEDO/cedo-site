@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>צ'דו בכרמלה, 12.2</title>
-<meta name="description" content="פרויקט סביבתי של יד שנייה. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
+<meta name="description" content="בוקר ירוק של יד שנייה וקיימות. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="צ'דו">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://cedo.co.il/carmela/">
-<meta property="og:title" content="צ'דו בכרמלה: לכל חפץ מגיעים חיים שניים">
-<meta property="og:description" content="פרויקט סביבתי של יד שנייה. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
+<meta property="og:title" content="צ'דו בכרמלה: הכי ירוק זה מה שכבר קיים">
+<meta property="og:description" content="בוקר ירוק של יד שנייה וקיימות. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
 <meta property="og:image" content="https://cedo.co.il/carmela/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,7 +22,7 @@
 @font-face{font-family:Rubik;src:url(../game/font/rubik-hebrew.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F}
 @font-face{font-family:Rubik;src:url(../game/font/rubik-latin.woff2) format("woff2");font-weight:300 900;font-display:swap;unicode-range:U+0000-00FF,U+2000-200B,U+2011-206F}
 @font-face{font-family:Cormorant;src:url(../game/font/cormorant-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
-:root{color-scheme:light;--bg:#EDF2ED;--mint:#DDE8DD;--ink:#1A2E1A;--ink2:#3D5A3D;--dark:#1A3D1A;--teal:#2A7461;--pink:#E9557B;--pink2:#b93a5e;--line:#c9d8c9;--gut:max(5vw,20px)}
+:root{color-scheme:light;--bg:#EDF2ED;--mint:#DDE8DD;--ink:#1A2E1A;--ink2:#3D5A3D;--dark:#1A3D1A;--teal:#2A7461;--pink:#E9557B;--pink2:#b93a5e;--line:#c9d8c9;--leaf:#C4E8A6;--gut:max(5vw,20px)}
 *{box-sizing:border-box;min-width:0;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:70px;-webkit-text-size-adjust:100%}
@@ -38,17 +38,17 @@ h2{font-size:clamp(32px,4.2vw,52px);color:var(--dark)}
 header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 var(--gut);height:60px}
 .logo{font:500 34px/1 Cormorant,serif;letter-spacing:.02em;text-decoration:none;direction:ltr}
 .get{background:#fff;color:var(--dark);font-weight:700;text-decoration:none;padding:9px 18px;border-radius:999px}
-.hero{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(calc(100svh - 60px),760px)}
+.hero{background:var(--dark);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(calc(100svh - 60px),760px)}
 .say{align-self:center;padding:44px var(--gut)}
 .say h1{font-size:clamp(40px,5vw,80px)}
-.kick{font-size:clamp(19px,1.7vw,24px);font-weight:700;margin-bottom:12px}
+.kick{color:var(--leaf);font-size:clamp(19px,1.7vw,24px);font-weight:700;margin-bottom:12px}
 .lead{font-size:clamp(19px,1.7vw,23px);margin-top:18px;max-width:24em}
 .when{font-size:clamp(20px,1.9vw,26px);font-weight:700;line-height:1.4;margin:22px 0 28px}
 .when span{display:block;font-weight:400}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border:0;border-radius:18px;background:#fff;color:var(--dark);font-weight:800;font-size:21px;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--dark);transition:transform .1s,box-shadow .1s}
-.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--dark)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border:0;border-radius:18px;background:var(--leaf);color:var(--dark);font-weight:800;font-size:21px;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #0c220c;transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #0c220c}
 .pic{position:relative;min-height:330px}
-.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%}
 .bub{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:max-content;max-width:88%;text-align:center;background:#fff;color:var(--ink);font-weight:700;font-size:clamp(19px,2vw,26px);line-height:1.25;border-radius:22px;padding:12px 20px;filter:drop-shadow(0 6px 14px rgba(20,50,30,.28))}
 .bub::before{content:"";position:absolute;top:-11px;right:calc(50% - 12px);border:12px solid transparent;border-top:0;border-bottom-color:#fff}
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
@@ -57,6 +57,11 @@ header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;displa
 .how ul{list-style:none;margin-top:24px;border-top:2px solid var(--line)}
 .how li{padding:16px 0;border-bottom:2px solid var(--line);font-size:20px}
 .how b{font-weight:800}
+.why{background:var(--dark);color:#fff}
+.why h2{color:#fff}
+.why ul{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin-top:36px}
+.why img{height:72px;width:auto;filter:invert(1);margin-bottom:14px}
+.why h3{font-size:25px;font-weight:800;color:var(--leaf)}
 .join{background:var(--mint)}
 .join .in{max-width:620px}
 form{margin-top:26px;display:grid;gap:18px}
@@ -78,6 +83,7 @@ footer .in{display:flex;flex-wrap:wrap;gap:10px 26px}
 footer a{text-underline-offset:4px;padding:6px 0}
 @media(max-width:700px){
  header{height:56px}
+ .why ul{grid-template-columns:minmax(0,1fr);gap:30px}
  .hero{display:flex;flex-direction:column-reverse;min-height:0}
  .pic{height:min(46svh,400px)}
  .pic .bub{bottom:-20px}
@@ -98,20 +104,20 @@ footer a{text-underline-offset:4px;padding:6px 0}
 <main>
 <section class="hero">
   <div class="say">
-    <p class="kick">פרויקט סביבתי של יד שנייה</p>
-    <h1>לכל חפץ מגיעים חיים שניים</h1>
-    <p class="lead">בוקר אחד שבו חפצים טובים עוברים מיד ליד במקום להגיע לפח</p>
+    <p class="kick">בוקר ירוק של יד שנייה וקיימות</p>
+    <h1>הכי ירוק זה מה שכבר קיים</h1>
+    <p class="lead">לפני שקונים חדש ולפני שזורקים, מעבירים הלאה. פחות פסולת, יותר שימוש חוזר</p>
     <p class="when">יום שישי, <bdi>12.2</bdi>, בשעה <bdi>9:00</bdi><span>כרמלה, עין כרמל. הכניסה חינם</span></p>
     <a class="btn" href="#join" data-open>להרשמה</a>
     <p data-over hidden>האירוע כבר היה. חפצים ממשיכים לעבור בין שכנים <a href="/">באפליקציה</a></p>
   </div>
-  <div class="pic"><img src="../home/y-guitar.webp" alt="גיטרה ומזוודה תלויות על חבל כביסה בין בניינים"><p class="bub">עוד לא סיימנו לנגן</p></div>
+  <div class="pic"><img src="../home/i-plant.webp" alt="עציץ מונסטרה גדול ליד חלון"><p class="bub">אני ירוקה מלידה. ואתם?</p></div>
 </section>
 
 <section class="sec"><div class="in how">
   <div>
-    <h2>מה שיש כבר מספיק</h2>
-    <p class="intro">כל חפץ שעובר הלאה הוא חפץ אחד פחות בפח, ולפעמים גם אחד פחות שצריך לקנות חדש. בכרמלה עושים את זה יחד, שכנים עם שכנים</p>
+    <h2>איך עושים בוקר ירוק</h2>
+    <p class="intro">מביאים, לוקחים, ומשאירים את הפח ריק</p>
     <ul>
       <li><b>מביאים</b> חפצים במצב טוב שכבר לא בשימוש אצלכם</li>
       <li><b>לוקחים</b> מה שיהיה בשימוש אצלכם</li>
@@ -119,6 +125,15 @@ footer a{text-underline-offset:4px;padding:6px 0}
     </ul>
   </div>
   <img loading="lazy" src="../home/p-basket.webp" alt="סל קש ובו דובי, מנורה וספרים">
+</div></section>
+
+<section class="sec why"><div class="in">
+  <h2>למה זה טוב לסביבה</h2>
+  <ul>
+    <li><img src="../game/img/badge-leaf.webp" alt=""><h3>פחות פסולת</h3><p>חפץ שעובר הלאה לא מגיע להטמנה</p></li>
+    <li><img src="../game/img/badge-tree.webp" alt=""><h3>פחות ייצור</h3><p>מה שלקחתם מיד שנייה לא צריך לייצר, לארוז ולשלוח מחדש</p></li>
+    <li><img src="../game/img/badge-forest.webp" alt=""><h3>יותר ביחד</h3><p>כשכל האזור מוסר ולוקח, שימוש חוזר נהיה הרגל</p></li>
+  </ul>
 </div></section>
 
 <section class="sec join" id="join" data-open><div class="in">
@@ -165,7 +180,7 @@ $('form').onsubmit=e=>{
   $('done').hidden=false;$('done').focus();location.href=url;
 };
 $('copy').onclick=e=>copy(e.currentTarget,"הרשמה לצ'דו בכרמלה 12.2\n"+$('text').textContent);
-$('share').onclick=e=>{const b=e.currentTarget,url='https://cedo.co.il/carmela/';navigator.share?navigator.share({title:"צ'דו בכרמלה",text:'לכל חפץ מגיעים חיים שניים. פרויקט סביבתי של יד שנייה, יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל',url}).catch(()=>{}):copy(b,url)};
+$('share').onclick=e=>{const b=e.currentTarget,url='https://cedo.co.il/carmela/';navigator.share?navigator.share({title:"צ'דו בכרמלה",text:'הכי ירוק זה מה שכבר קיים. בוקר ירוק של יד שנייה וקיימות, יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל',url}).catch(()=>{}):copy(b,url)};
 }
 </script>
 </body>
