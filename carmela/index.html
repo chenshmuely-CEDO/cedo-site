@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>צ'דו בכרמלה, 12.2</title>
-<meta name="description" content="מביאים חפץ, לוקחים חפץ. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
+<meta name="description" content="פרויקט סביבתי של יד שנייה. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="צ'דו">
 <meta property="og:locale" content="he_IL">
 <meta property="og:url" content="https://cedo.co.il/carmela/">
-<meta property="og:title" content="צ'דו בכרמלה: מביאים חפץ, לוקחים חפץ">
-<meta property="og:description" content="יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
+<meta property="og:title" content="צ'דו בכרמלה: לכל חפץ מגיעים חיים שניים">
+<meta property="og:description" content="פרויקט סביבתי של יד שנייה. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל. הכניסה חינם">
 <meta property="og:image" content="https://cedo.co.il/carmela/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -41,6 +41,8 @@ header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;displa
 .hero{background:var(--teal);color:#fff;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:min(calc(100svh - 60px),760px)}
 .say{align-self:center;padding:44px var(--gut)}
 .say h1{font-size:clamp(40px,5vw,80px)}
+.kick{font-size:clamp(19px,1.7vw,24px);font-weight:700;margin-bottom:12px}
+.lead{font-size:clamp(19px,1.7vw,23px);margin-top:18px;max-width:24em}
 .when{font-size:clamp(20px,1.9vw,26px);font-weight:700;line-height:1.4;margin:22px 0 28px}
 .when span{display:block;font-weight:400}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border:0;border-radius:18px;background:#fff;color:var(--dark);font-weight:800;font-size:21px;text-decoration:none;cursor:pointer;box-shadow:0 5px 0 var(--dark);transition:transform .1s,box-shadow .1s}
@@ -51,6 +53,7 @@ header{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;displa
 .bub::before{content:"";position:absolute;top:-11px;right:calc(50% - 12px);border:12px solid transparent;border-top:0;border-bottom-color:#fff}
 .how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
 .how img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:26px}
+.intro{font-size:20px;color:var(--ink2);margin-top:14px}
 .how ul{list-style:none;margin-top:24px;border-top:2px solid var(--line)}
 .how li{padding:16px 0;border-bottom:2px solid var(--line);font-size:20px}
 .how b{font-weight:800}
@@ -95,20 +98,23 @@ footer a{text-underline-offset:4px;padding:6px 0}
 <main>
 <section class="hero">
   <div class="say">
-    <h1>מביאים חפץ, לוקחים חפץ</h1>
+    <p class="kick">פרויקט סביבתי של יד שנייה</p>
+    <h1>לכל חפץ מגיעים חיים שניים</h1>
+    <p class="lead">בוקר אחד שבו חפצים טובים עוברים מיד ליד במקום להגיע לפח</p>
     <p class="when">יום שישי, <bdi>12.2</bdi>, בשעה <bdi>9:00</bdi><span>כרמלה, עין כרמל. הכניסה חינם</span></p>
     <a class="btn" href="#join" data-open>להרשמה</a>
     <p data-over hidden>האירוע כבר היה. חפצים ממשיכים לעבור בין שכנים <a href="/">באפליקציה</a></p>
   </div>
-  <div class="pic"><img src="../home/y-guitar.webp" alt="גיטרה ומזוודה תלויות על חבל כביסה בין בניינים"><p class="bub">ארזנו. נוסעים לכרמלה</p></div>
+  <div class="pic"><img src="../home/y-guitar.webp" alt="גיטרה ומזוודה תלויות על חבל כביסה בין בניינים"><p class="bub">עוד לא סיימנו לנגן</p></div>
 </section>
 
 <section class="sec"><div class="in how">
   <div>
-    <h2>איך זה עובד</h2>
+    <h2>מה שיש כבר מספיק</h2>
+    <p class="intro">כל חפץ שעובר הלאה הוא חפץ אחד פחות בפח, ולפעמים גם אחד פחות שצריך לקנות חדש. בכרמלה עושים את זה יחד, שכנים עם שכנים</p>
     <ul>
-      <li><b>מביאים</b> חפץ במצב טוב שכבר לא צריך בבית</li>
-      <li><b>לוקחים</b> משהו שמישהו אחר הביא</li>
+      <li><b>מביאים</b> חפצים במצב טוב שכבר לא בשימוש אצלכם</li>
+      <li><b>לוקחים</b> מה שיהיה בשימוש אצלכם</li>
       <li><b>לא משלמים</b> על שום דבר, גם לא על הכניסה</li>
     </ul>
   </div>
@@ -159,7 +165,7 @@ $('form').onsubmit=e=>{
   $('done').hidden=false;$('done').focus();location.href=url;
 };
 $('copy').onclick=e=>copy(e.currentTarget,"הרשמה לצ'דו בכרמלה 12.2\n"+$('text').textContent);
-$('share').onclick=e=>{const b=e.currentTarget,url='https://cedo.co.il/carmela/';navigator.share?navigator.share({title:"צ'דו בכרמלה",text:'מביאים חפץ, לוקחים חפץ. יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל',url}).catch(()=>{}):copy(b,url)};
+$('share').onclick=e=>{const b=e.currentTarget,url='https://cedo.co.il/carmela/';navigator.share?navigator.share({title:"צ'דו בכרמלה",text:'לכל חפץ מגיעים חיים שניים. פרויקט סביבתי של יד שנייה, יום שישי 12.2 בשעה 9:00, כרמלה, עין כרמל',url}).catch(()=>{}):copy(b,url)};
 }
 </script>
 </body>
