@@ -141,6 +141,17 @@ nav a:hover{text-decoration:underline;text-underline-offset:6px}
 .play p{font-size:20px;font-weight:500;margin:14px 0 24px}
 .go{display:inline-block;background:#fff;color:var(--pink2);font-weight:800;font-size:22px;text-decoration:none;padding:14px 44px;border-radius:18px;box-shadow:0 5px 0 var(--pink2);transition:transform .1s,box-shadow .1s}
 .go:active{transform:translateY(4px);box-shadow:0 1px 0 var(--pink2)}
+/* the fastest times, the same table as at the end of the game */
+.scores{background:#fff;color:var(--ink);border-radius:22px;padding:16px 18px 10px;margin:0 0 24px}
+.scores[hidden]{display:none}
+.scores h3{color:var(--dark);margin:0 0 6px}
+.scores ol{list-style:none;margin:0;padding:0}
+.scores li{display:flex;align-items:center;gap:12px;min-height:42px;font-size:18px;font-weight:500}
+.scores li+li{border-top:1px solid var(--mint)}
+.scores i{flex:none;width:22px;font-style:normal;font-weight:900;text-align:center;color:var(--pink2)}
+.scores bdi{flex:1;min-width:0;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.scores li>span{flex:none;font-weight:800;font-variant-numeric:tabular-nums}
+.scores .free{color:var(--ink2)}
 .road{position:relative;display:block;aspect-ratio:1116/640;border-radius:26px;overflow:hidden;background:#777 url(home/road.webp) center/cover}
 .road img{position:absolute;filter:drop-shadow(0 4px 5px rgba(0,0,0,.4))}
 .crew{position:absolute;width:30%;aspect-ratio:3/1;left:35%;top:3%;will-change:transform,top}
@@ -519,6 +530,7 @@ $('shut').onclick=()=>$('dlg').close();
   <div>
     <h2>הספה חוצה כביש</h2>
     <p>נועה אמרה שזה ממש ממול<br>עכשיו תעבירו אותה אתם</p>
+    <div class="scores" id="scores" hidden><h3>לוח התוצאות</h3><ol></ol></div>
     <a class="go" href="https://cedo.co.il/game/">לשחק</a>
   </div>
 </div></section>
@@ -672,6 +684,18 @@ const copy=b=>navigator.clipboard.writeText(URL_).then(()=>flash(b,'הועתק')
 $('aCopy').onclick=e=>copy(e.currentTarget);
 $('aShare').onclick=e=>{const b=e.currentTarget;navigator.share?navigator.share({title:"צ'דו",text:'מה שמיותר אצלך חסר לשכן',url:URL_}).catch(()=>{}):copy(b)};
 }
+</script>
+<script>
+/* the five fastest from the game; no answer, no table */
+(async()=>{const box=document.getElementById('scores'),TOP=5;
+try{const stop=new AbortController(),t=setTimeout(()=>stop.abort(),9000);
+  const r=await fetch('https://udhnvupyzpmvzvmytoqx.supabase.co/rest/v1/rpc/game_top',{method:'POST',signal:stop.signal,headers:{apikey:'sb_publishable_Uad-pxV8rfTQHkNFlb-lZA_EIDVAyR0','Content-Type':'application/json'},body:'{}'});
+  clearTimeout(t);if(!r.ok)return;const all=(await r.json()).slice(0,TOP);
+  const time=ms=>{const t=Math.floor(ms/100);return Math.floor(t/600)+':'+String(Math.floor(t/10)%60).padStart(2,'0')+'.'+t%10};
+  const el=(n,x)=>{const e=document.createElement(n);e.textContent=x;return e};
+  const rows=all.map((s,n)=>{const li=document.createElement('li'),t=el('span',time(s.ms));t.dir='ltr';li.append(el('i',n+1),el('bdi',s.name),t);return li});
+  if(all.length<TOP){const li=document.createElement('li');li.className='free';li.append(el('i',all.length+1),el('bdi','המקום הזה מחכה לכם'));rows.push(li)}
+  box.querySelector('ol').replaceChildren(...rows);box.hidden=false}catch(e){}})();
 </script>
 </body>
 </html>
