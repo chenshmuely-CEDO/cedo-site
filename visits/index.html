@@ -33,6 +33,10 @@ thead th{font-size:14px;color:#3D5A3D}
 tbody tr{border-top:1px solid #DDE8DD}
 td{font-variant-numeric:tabular-nums;width:24%}
 .note{margin-top:24px;font-size:14px;color:#3D5A3D}
+.rec button{font:500 15px Rubik,Arial,sans-serif;min-height:44px;padding:0 14px;border:1px solid #c9d8c9;border-radius:22px;background:#fff;color:#1A2E1A;cursor:pointer}
+.rec td:last-child{text-align:end}
+#recNote{margin:0 0 10px}
+.rec .off th,.rec .off td:not(:last-child){color:#6b7f6b;text-decoration:line-through}
 </style>
 </head>
 <body>
@@ -56,6 +60,9 @@ td{font-variant-numeric:tabular-nums;width:24%}
     <table><thead><tr><th>מקור</th><th>אנשים</th></tr></thead><tbody id="sources"></tbody></table>
     <h2>יום אחרי יום</h2>
     <table><thead><tr><th>יום</th><th>אנשים</th><th>כניסות</th></tr></thead><tbody id="days"></tbody></table>
+    <h2>שיאים במשחק הספה</h2>
+    <p class="sub" id="recNote" role="status"></p>
+    <table class="rec"><thead><tr><th>כינוי</th><th>זמן</th><th><span hidden>פעולה</span></th></tr></thead><tbody id="records"></tbody></table>
     <p class="note">אדם נספר פעם אחת ביום. מי שחוזר ביום אחר נספר שוב. מי שעבר בין כמה דפים מופיע בכל אחד מהם. הספירה משוערת: שני אנשים עם אותו טלפון ואותה רשת יכולים להיספר כאחד.</p>
   </div>
 </main>
@@ -99,9 +106,24 @@ async function load(){
     data=await r.json();show();
   }catch{$('state').textContent='לא הצלחנו לטעון את המספרים. אפשר לרענן ולנסות שוב.'}
 }
-load();
-addEventListener('hashchange',load);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+// the game's high scores: a nickname that does not belong there comes off with one tap, and can be put back
+const time=ms=>{const t=Math.floor(ms/100);return Math.floor(t/600)+':'+String(Math.floor(t/10)%60).padStart(2,'0')+'.'+t%10};
+async function records(id,hidden){
+  const key=location.hash.slice(1);if(!key)return;
+  try{
+    const r=await fetch('https://udhnvupyzpmvzvmytoqx.supabase.co/rest/v1/rpc/game_scores_admin',{method:'POST',headers:{apikey:'sb_publishable_Uad-pxV8rfTQHkNFlb-lZA_EIDVAyR0','Content-Type':'application/json'},body:JSON.stringify(id==null?{p_key:key}:{p_key:key,p_id:id,p_hidden:hidden}),signal:AbortSignal.timeout(15000)});
+    if(!r.ok)throw r.status;
+    const rows=await r.json();
+    $('recNote').textContent=rows.length?'במשחק מופיעים עשרת המהירים. כינוי שהוסר לא יכול להירשם שוב.':'עוד אין שיאים.';
+    $('records').replaceChildren(...rows.map(x=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td'),act=document.createElement('td'),b=document.createElement('button');
+      th.scope='row';const n=document.createElement('bdi');n.textContent=x.name;th.append(n);td.textContent=time(x.ms);td.dir='ltr';tr.classList.toggle('off',x.hidden);
+      b.type='button';b.textContent=x.hidden?'להחזיר':'להסיר';b.setAttribute('aria-label',b.textContent+' את '+x.name);b.onclick=()=>{b.disabled=true;records(x.id,!x.hidden)};
+      act.append(b);tr.append(th,td,act);return tr}));
+  }catch{$('recNote').textContent=id==null?'השיאים לא נטענו. אפשר לרענן ולנסות שוב.':'השינוי לא נשמר. אפשר לרענן ולנסות שוב.'}
+}
+load();records();
+addEventListener('hashchange',()=>{load();records()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){load();records()}});
 }
 </script>
 </body>

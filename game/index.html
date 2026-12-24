@@ -345,6 +345,42 @@ html,body{margin:0;height:100%;background:#EDF2ED;font-family:Rubik,Arial,sans-s
 .adrow{display:flex;gap:6px;margin-top:.15em}
 .nextb{margin-top:.8em;padding:.75em;font-size:1.08em}
 .adagain{background:none;border:none;color:#3D5A3D;font:700 15px Rubik,sans-serif;padding:10px 18px;cursor:pointer}
+/* ---- high scores: the time in the corner of the ending, and a sheet with the ten fastest ---- */
+.mytime{position:absolute;z-index:4;top:calc(env(safe-area-inset-top) + .75em);inset-inline-start:.8em;display:flex;align-items:center;gap:.35em;min-height:44px;border:1px solid var(--line);border-radius:22px;background:#fff;color:var(--tx);font:900 16px/1 Rubik,sans-serif;font-variant-numeric:tabular-nums;padding:0 13px 0 15px;cursor:pointer;box-shadow:0 .3em 1em rgba(26,46,26,.14)}
+.mytime svg{width:19px;height:19px;fill:none;stroke:var(--teal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.mytime[hidden],#toBoard[hidden],#board [hidden]{display:none}
+#board{position:absolute;inset:0;z-index:50;display:flex;flex-direction:column;justify-content:flex-end;background:rgba(26,46,26,.42);visibility:hidden;opacity:0;transition:opacity .25s,visibility 0s .25s}
+#board.on{visibility:visible;opacity:1;transition:opacity .25s}
+.bds{position:relative;max-height:94%;overflow-y:auto;overscroll-behavior:contain;background:#EDF2ED;border-radius:28px 28px 0 0;padding:20px 20px calc(env(safe-area-inset-bottom) + 18px);transform:translateY(60px);transition:transform .35s cubic-bezier(.2,.9,.3,1)}
+#board.on .bds{transform:none}
+.bds h2{margin:0;padding-inline-end:48px;font:900 26px/1.15 Rubik;letter-spacing:-.02em;outline:none}
+.bdx{position:absolute;top:12px;inset-inline-end:12px;width:44px;height:44px;border:none;border-radius:50%;background:none;display:grid;place-items:center;cursor:pointer}
+.bdx svg{width:22px;height:22px;stroke:#3D5A3D;stroke-width:2.4;stroke-linecap:round}
+.bdme{display:flex;align-items:center;gap:14px;margin-top:12px}
+.bdme b{flex:none;font:900 40px/1 Rubik;letter-spacing:-.03em;color:var(--teal);font-variant-numeric:tabular-nums}
+.bdme p{margin:0;font:500 16px/1.35 Rubik;color:var(--tx);text-wrap:balance}
+#bdF{display:flex;gap:8px;margin-top:14px}
+#bdF input{flex:1;height:52px;border:1.5px solid #9DB59D;border-radius:16px;background:#fff;color:var(--tx);font:700 18px Rubik,Arial,sans-serif;padding:0 14px;user-select:text;-webkit-user-select:text}
+#bdF input::placeholder{color:#5F7A5F;font-weight:500}
+#bdF input:focus{outline:3px solid rgba(42,116,97,.35);border-color:var(--teal)}
+#bdF button{flex:none;height:52px;border:none;border-radius:16px;background:var(--teal);color:#fff;font:700 17px Rubik,sans-serif;padding:0 20px;cursor:pointer}
+#bdF button:disabled{opacity:.55}
+#bdM{margin:8px 2px 0;font:400 14px/1.4 Rubik;color:#3D5A3D}
+#bdM.bad{color:#A32C4E;font-weight:500}
+#bdM:empty{display:none}
+#bdL{list-style:none;margin:16px 0 0;padding:0;background:#fff;border-radius:18px;overflow:hidden}
+#bdL li{display:flex;align-items:center;gap:12px;min-height:41px;padding:5px 16px;font:500 17px/1.2 Rubik,Arial,sans-serif}
+#bdL li+li{border-top:1px solid #E3EBE3}
+#bdL i{flex:none;width:22px;font:700 15px Rubik;font-style:normal;color:#5F7A5F;text-align:center;font-variant-numeric:tabular-nums}
+#bdL bdi{flex:1;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#bdL span{flex:none;font-weight:700;font-variant-numeric:tabular-nums}
+#bdL li:nth-child(-n+3) i{color:var(--raspD);font-weight:900;font-size:18px}
+#bdL li.me{background:#D9EBE2;font-weight:700}
+#bdL li.no{color:#3D5A3D;font-size:16px;padding:14px 16px}
+.bdr{display:block;margin:10px auto 0;min-height:44px;border:none;background:none;color:var(--teal);font:700 16px Rubik,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.bda{position:sticky;bottom:calc(-1*(env(safe-area-inset-bottom) + 18px));margin:0 -20px calc(-1*(env(safe-area-inset-bottom) + 18px));padding:14px 20px calc(env(safe-area-inset-bottom) + 20px);background:linear-gradient(rgba(237,242,237,0),#EDF2ED 14px)}
+#bdAgain{padding:15px 16px 14px;font-size:19px}
+.mytime:focus-visible,.bdx:focus-visible,.bdr:focus-visible,#bdF button:focus-visible,#bdAgain:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
 </style>
 <!-- Meta Pixel Code -->
 <script>
@@ -475,6 +511,7 @@ src="https://www.facebook.com/tr?id=4755075114725238&ev=PageView&noscript=1"
 
  <section class="scr" id="final">
   <div class="fbg"></div>
+  <button class="mytime" id="myT" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v5a5 5 0 01-10 0zM7 6H4a3 3 0 003 4M17 6h3a3 3 0 01-3 4M12 14v4M8.5 20h7"/></svg><span id="myTt" dir="ltr"></span></button>
   <div class="fstage" id="fstage">
    <span class="flogo">Cedo</span>
    <div class="frow" id="frow"></div>
@@ -490,9 +527,20 @@ src="https://www.facebook.com/tr?id=4755075114725238&ev=PageView&noscript=1"
    <p class="fsub">מצלמים בצ'דו, ומי שרוצה בא לקחת</p>
    <div class="stores" id="stores"><a data-s="ios" href="https://apps.apple.com/il/app/cedo/id6789488528" aria-label="להורדה ב-App Store"><img src="img/apple.svg" alt="App Store"></a><a data-s="android" href="https://play.google.com/store/apps/details?id=com.cedo.cedo&amp;referrer=utm_source%3Dcedo_game%26utm_medium%3Dad" aria-label="להורדה ב-Google Play"><img src="img/gplay.svg" alt="Google Play"></a></div>
    <button id="next" hidden></button>
-   <div class="adrow"><button class="adagain" id="again">עוד סיבוב</button></div>
+   <div class="adrow"><button class="adagain" id="again">עוד סיבוב</button><button class="adagain" id="toBoard" hidden>טבלת השיאים</button></div>
   </div>
  </section>
+
+ <div id="board" role="dialog" aria-modal="true" aria-labelledby="bdH"><div class="bds">
+  <h2 id="bdH" tabindex="-1">טבלת השיאים</h2>
+  <button class="bdx" id="bdX" aria-label="סגירה"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="bdme" id="bdMe" hidden><b id="bdT" dir="ltr"></b><p id="bdP"></p></div>
+  <form id="bdF" hidden><input id="bdN" maxlength="12" placeholder="כינוי" aria-label="כינוי לטבלה" aria-describedby="bdM" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button id="bdS">להיכנס</button></form>
+  <p id="bdM" role="status"></p>
+  <ol id="bdL"></ol>
+  <button class="bdr" id="bdR" hidden>לנסות שוב</button>
+  <div class="bda"><button class="btn b1" id="bdAgain">עוד סיבוב</button></div>
+ </div></div>
 </div>
 <script>
 {const A=n=>'img/'+n+'.webp';
@@ -826,7 +874,7 @@ const tz=$('touch');let pd=null;
 tz.addEventListener('pointerdown',e=>{pd={x:e.clientX,y:e.clientY}});
 tz.addEventListener('pointerup',e=>{if(!pd)return;if(state==='ready'){pd=null;return lift()}const dx=e.clientX-pd.x,dy=e.clientY-pd.y;pd=null;if(Math.hypot(dx,dy)<18)return step(P.leg?'D':'U');step(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'))});
 for(const b of document.querySelectorAll('.pb')){b.addEventListener('pointerdown',e=>{e.preventDefault();b.classList.add('down');step(b.dataset.m)});const up=()=>b.classList.remove('down');b.addEventListener('pointerup',up);b.addEventListener('pointerleave',up)}
-addEventListener('keydown',e=>{const m={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R',' ':P&&P.leg?'D':'U'}[e.key];if(m){e.preventDefault();if(state==='ready')lift();else step(m)}});
+addEventListener('keydown',e=>{if(e.target.closest?.('input,#board'))return;const m={ArrowUp:'U',ArrowDown:'D',ArrowLeft:'L',ArrowRight:'R',' ':P&&P.leg?'D':'U'}[e.key];if(m){e.preventDefault();if(state==='ready')lift();else step(m)}});
 addEventListener('resize',resize);
 
 // ================= sound =================
@@ -916,7 +964,7 @@ function showProf(cb){const n=ST.g+ST.r,A=ST0;ST0={...ST};sizeP();buildTrail(n);
  let done=false;const end=()=>{if(done)return;done=true;o.classList.add('out');setTimeout(()=>{o.className='';cb()},520)};
  gT.push(setTimeout(()=>{o.onclick=end},1300));if(!window.__hold)gT.push(setTimeout(end,4700))}
 let STS={g:0,r:0,kg:0}; // what was already passed on before this street
-function newGame(){gT.forEach(clearTimeout);ST={...STS};ST0={...STS};total=0;hitsTotal=0;rem=[...CUR.items];startRound(0)}
+function newGame(){boardOff();gT.forEach(clearTimeout);ST={...STS};ST0={...STS};total=0;hitsTotal=0;rem=[...CUR.items];startRound(0)}
 const keep=()=>{};
 function useStreet(i){CI=i;CUR=STREETS[i];LANES=CUR.lanes;RY=CUR.ry;START_ROW=CUR.start;rd=0;rem=[...CUR.items];loadStreet(i);$('final').style.setProperty('--fb','url('+A('street')+')');resize()}
 // title card of a new street, with the street itself moving behind it
@@ -946,7 +994,48 @@ function homeStart(){clearInterval(homeT);let i=0;homeShow(0);homeT=setInterval(
 $('fmine').onclick=()=>{const t=$('cta')||$('stores').querySelector('.me');if(t){t.click();return}$('stores').classList.remove('nud');void $('stores').offsetWidth;$('stores').classList.add('nud')};
 function finish(){if(state==='final')return;state='final';window.gameCount?.('GameFinish');$('bub').classList.remove('on');
  const nx=STREETS[CI+1];if(nx){loadStreet(CI+1);keep({s:CI+1,ST})}else keep(null);$('next').style.display=nx?'':'none';if(nx)$('next').textContent='לרחוב הבא: '+nx.name;$('fline').textContent=CUR.end;$('frow').innerHTML=CUR.items.map(k=>`<div><i style="background-image:url(${feedImg(k)})"></i><b>${IT[k].title}</b><span>${{הוא:'הגיע',היא:'הגיעה',הם:'הגיעו'}[IT[k].he]}</span></div>`).join('');$('final').classList.toggle('nx',!!nx);homeStart();
- show('final');tone([523,659,784,1046],.1,'sine',.08);setTimeout(()=>burst(46,$('final')),250)}
+ show('final');tone([523,659,784,1046],.1,'sine',.08);setTimeout(()=>burst(46,$('final')),250);boardEnd()}
+// ================= high scores: the ten fastest times =================
+// The time is the three rounds together, and every "oops" adds five seconds. The server keeps a nickname and a time, nothing else.
+// Without the server the ending works as always, only without the table.
+const BOARD=/(^|\.)cedo\.co\.il$/.test(location.hostname)&&!/[?&](test|end|dbg)\b/.test(location.search),TOP=10,FASTEST=17000; // a perfect run takes about 18 seconds
+let me=null,top10=null,nick='',boardT=0;
+const fmtT=ms=>{const t=Math.floor(ms/100);return Math.floor(t/600)+':'+String(Math.floor(t/10)%60).padStart(2,'0')+'.'+t%10};
+async function boardCall(fn,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);
+ try{const r=await fetch('https://udhnvupyzpmvzvmytoqx.supabase.co/rest/v1/rpc/'+fn,{method:'POST',signal:c.signal,headers:{apikey:'sb_publishable_Uad-pxV8rfTQHkNFlb-lZA_EIDVAyR0','Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw r.status;return await r.json()}finally{clearTimeout(t)}}
+const placeOf=ms=>1+top10.filter(r=>r.ms<=ms).length;
+const canEnter=()=>me&&!me.place&&top10&&me.ms>=FASTEST&&placeOf(me.ms)<=TOP;
+function boardMsg(t,bad){$('bdM').textContent=t;$('bdM').classList.toggle('bad',!!bad)}
+function boardDraw(){const L=$('bdL'),row=(...x)=>{const li=document.createElement('li');li.append(...x);return li},el=(n,t)=>{const e=document.createElement(n);e.textContent=t;return e};
+ $('bdMe').hidden=!me;$('bdF').hidden=!canEnter();$('bdR').hidden=!!top10||L.dataset.s==='wait';
+ if(me){$('bdT').textContent=fmtT(me.ms);
+  $('bdP').textContent=me.place?'נכנסתם לטבלה, מקום '+me.place+'.':!top10?'זה הזמן שלכם.':canEnter()?'מקום '+placeOf(me.ms)+'! איך לרשום אתכם?':top10.length<TOP?'זה הזמן שלכם.':'עוד '+(Math.ceil((me.ms-top10[TOP-1].ms+1)/100)/10).toFixed(1)+' שניות והייתם בטבלה.'}
+ if(!top10){const li=row(L.dataset.s==='wait'?'טוענים את הטבלה…':'הטבלה לא נטענה.');li.className='no';L.replaceChildren(li);return}
+ if(!top10.length){const li=row('עוד אין כאן שיאים. המקום הראשון פנוי.');li.className='no';L.replaceChildren(li);return}
+ L.replaceChildren(...top10.map((r,i)=>{const t=el('span',fmtT(r.ms));t.dir='ltr';const li=row(el('i',i+1),el('bdi',r.name),t);if(me&&me.place===i+1)li.className='me';return li}))}
+const NICKTIP='הכינוי יופיע לכולם. עדיף בלי שם משפחה.';
+async function boardLoad(){const run=me;top10=null;$('bdL').dataset.s='wait';boardDraw();
+ try{const t=await boardCall('game_top',{});if(run!==me)return;top10=t}catch(e){if(run!==me)return}
+ $('bdL').dataset.s='';boardMsg(canEnter()?NICKTIP:'');boardDraw()}
+function boardOpen(){clearTimeout(boardT);if($('board').classList.contains('on'))return;$('board').classList.add('on');$('final').inert=true;$('bdH').focus({preventScroll:true});$('board').firstElementChild.scrollTop=0;if(!top10&&$('bdL').dataset.s!=='wait')boardLoad()}
+function boardClose(){clearTimeout(boardT);$('bdN').blur();$('board').classList.remove('on');$('final').inert=false}
+function boardOff(){boardClose();me=null;top10=null;boardMsg('')}
+// the ending first; the table opens by itself only for a time that enters it, and never over a finger that is already down
+function boardEnd(){if(!BOARD)return;const run=me={ms:Math.round(total*1000)};$('myTt').textContent=fmtT(me.ms);$('myT').setAttribute('aria-label','הזמן שלכם '+fmtT(me.ms)+', לטבלת השיאים');$('myT').hidden=$('toBoard').hidden=false;$('bdN').value=nick;
+ let still=true;$('final').addEventListener('pointerdown',()=>{still=false;clearTimeout(boardT)},{once:true});
+ const from=performance.now();boardLoad().then(()=>{if(run===me&&still&&canEnter())boardT=setTimeout(boardOpen,Math.max(0,3000-(performance.now()-from)))})}
+$('bdF').onsubmit=async e=>{e.preventDefault();const run=me,name=$('bdN').value.trim();if(!run||run.busy)return;
+ if([...name].length<2)return boardMsg('כינוי של 2 עד 12 אותיות.',1),$('bdN').focus();
+ run.busy=true;$('bdS').disabled=true;boardMsg('רושמים…');let r;
+ try{r=await boardCall('game_score',{p_name:name,p_ms:run.ms})}catch(e){r={why:'net'}}
+ run.busy=false;$('bdS').disabled=false;if(run!==me)return;if(r.top)top10=r.top;
+ if(r.ok){nick=name;run.place=r.rank;boardMsg('');$('bdN').blur();tone([523,659,784,1046],.1,'sine',.08);burst(30,$('board'))}
+ else boardMsg({name:'הכינוי הזה לא מתאים לטבלה. נסו אחר, עד 12 אותיות.',taken:'הכינוי הזה כבר בטבלה עם זמן מהיר יותר. נסו כינוי אחר.',slow:'בינתיים מישהו עקף אתכם.'}[r.why]||'לא הצלחנו לרשום. נסו שוב עוד רגע.',1);
+ boardDraw()};
+$('myT').onclick=$('toBoard').onclick=boardOpen;$('bdX').onclick=boardClose;$('bdR').onclick=boardLoad;$('bdAgain').onclick=newGame;
+$('board').onclick=e=>{if(e.target===$('board'))boardClose()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('board').classList.contains('on'))boardClose()});
 // the store of this phone comes first
 {const u=navigator.userAgent,b=$('stores'),a=b.querySelector('[data-s=ios]'),q=b.querySelector('[data-s=android]');if(/Android/.test(u)){b.prepend(q);q.classList.add('me')}else if(/iPhone|iPad|iPod/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))a.classList.add('me')}
 
